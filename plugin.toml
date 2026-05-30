@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openalex-topics"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "OpenAlex topics subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openalex-topics"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openalex.topic/list",
+  "openalex.topic/get",
+  "openalex.topic/schema",
+  "health/check",
+]
+subject_kinds = ["openalex.topic"]
+
+[[env]]
+key = "OPENALEX_TOPIC_SEARCH"
+description = "Optional OpenAlex topic search query. Defaults to Artificial Intelligence in Medicine."
+required = false
+
+[[env]]
+key = "OPENALEX_API_URL"
+description = "Optional OpenAlex API base URL. Defaults to https://api.openalex.org."
+required = false
+
+[[env]]
+key = "OPENALEX_TOPIC_FILTER"
+description = "Optional OpenAlex topics filter expression."
+required = false
+
+[[env]]
+key = "OPENALEX_TOPIC_SORT"
+description = "Optional OpenAlex topics sort expression."
+required = false
+
+[[env]]
+key = "OPENALEX_TOPIC_LOCAL_QUERY"
+description = "Optional local text query applied to topics after fetch."
+required = false
+
+[[env]]
+key = "OPENALEX_TOPIC_LIMIT"
+description = "Optional maximum topic count from 1 to 100. Defaults to 25."
+required = false
+
+[[env]]
+key = "OPENALEX_MAILTO"
+description = "Optional contact email sent to OpenAlex polite pool."
+required = false
